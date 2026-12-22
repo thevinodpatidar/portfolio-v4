@@ -1,123 +1,45 @@
-import { StructuredData } from "@/components/structured-data";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://thevinodpatidar.com"),
   title: {
-    default: "Vinod Patidar - Software Engineer & Entrepreneur",
+    default: "Vinod Patidar — Software Engineer, Independent Builder & Writer",
     template: "%s | Vinod Patidar",
   },
-  metadataBase: new URL(`${process.env.NEXT_PUBLIC_NEXT_APP_URL}/`),
-  description:
-    "a passionate software engineer and entrepreneur sharing his journey through code and innovation. Specializing in full-stack development, AI integration, and startup building.",
-  keywords: [
-    "vinod patidar",
-    "software engineer",
-    "entrepreneur",
-    "full-stack developer",
-    "react",
-    "next.js",
-    "typescript",
-    "ai",
-    "startup",
-    "portfolio",
-    "startuplist.ing",
-    "joyform.in",
-    "graftek.in",
-    "vaanix.ai",
-    "founder",
-    "web development",
-    "software development",
-    "tech entrepreneur",
-  ],
+  description: "Notes from building software, exploring AI agents, skills, MCP, infrastructure, and workflows.",
+  keywords: ["Vinod Patidar", "software engineer", "AI agents", "MCP", "agent skills", "AI infrastructure", "AI workflows", "independent builder"],
   authors: [{ name: "Vinod Patidar" }],
   creator: "Vinod Patidar",
   publisher: "Vinod Patidar",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Vinod Patidar - Software Engineer & Entrepreneur",
-    description:
-      "Passionate software engineer and entrepreneur sharing his journey through code and innovation. Specializing in full-stack development, AI integration, and startup building.",
+    title: "Vinod Patidar — Notes from the workbench",
+    description: "Notes from building software, exploring ideas, and figuring things out.",
     url: "https://thevinodpatidar.com",
-    siteName: "Vinod Patidar Portfolio",
-    locale: "en_US",
+    siteName: "Vinod Patidar",
+    locale: "en_IN",
     type: "website",
-    images: [
-      {
-        url: "/opengraph-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Vinod Patidar - Software Engineer & Entrepreneur",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vinod Patidar - Software Engineer & Entrepreneur",
-    description:
-      "Passionate software engineer and entrepreneur sharing his journey through code and innovation. Specializing in full-stack development, AI integration, and startup building.",
+    title: "Vinod Patidar — Notes from the workbench",
+    description: "Notes from building software, exploring ideas, and figuring things out.",
     creator: "@thevinodpatidar",
-    images: ["/twitter-image.jpg"],
   },
-  robots: {
-    index: true,
-    follow: true,
-    nocache: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  category: "portfolio",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  maximumScale: 1,
-};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f5f3ed" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        <script
-          defer
-          async
-          src="https://umami.mailgenai.com/script.js"
-          data-website-id="d6174fe1-794f-4817-9287-d6e883c137ce"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <StructuredData />
-        {children}
-      </body>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>{children}</body>
     </html>
   );
 }
